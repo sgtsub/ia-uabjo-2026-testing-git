@@ -1,0 +1,18 @@
+﻿# Configuración y credenciales
+.env
+.env.*
+conexion.php
+config.php
+
+# Bases de datos y datos de pacientes
+*.sql
+*.csv
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Respaldos y registros
+*.log
+*respaldo*
+*copia*

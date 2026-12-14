@@ -336,3 +336,109 @@ Probar funcionalidad: Probaremos en tres niveles: unitario (pruebas automatizada
 3.- Alcance y entregables Version minima viable (MVP): El MVP consiste en un rover funcional que se mueve de forma autónoma, enviando imágenes desde su cámara al servidor, recibiendo detecciones de objetos (al menos 2-3 clases: por ejemplo, "persona", "obstáculo" y "señal de alto"), y ejecutando maniobras básicas: detenerse ante un obstáculo y girar cuando detecta un objeto a un lado. No incluye aprendizaje incremental en esta fase. Entregables al final: Código fuente del backend (API + scripts de entrenamiento) en GitHub. Código del firmware del ESP32-S3-CAM. Documentación técnica (README + TRS). Video demostrativo del rover navegando de forma autónoma. Presentación con arquitectura y resultados El rover detecta correctamente al menos el 65% de los objetos en un circuito de prueba controlado. El tiempo de respuesta (captura → detección → comando a motores) es menor a 8 segundos. La API responde correctamente en el 80% de las solicitudes durante las pruebas
 
 Entregables opcionales (si sobra tiempo) Aprendizaje incremental funcional: poder añadir nuevas clases desde el cliente web y reentrenar el modelo. Cliente móvil (React Native) para monitorear el rover en tiempo real. Panel de visualización con las detecciones superpuestas en video. Integración de sensor ultrasónico para refuerzo de seguridad a corta distancia. Exportación de datasets para que otros equipos reutilicen los datos etiquetados.
+------------------------------------------------------------------------------------------------
+---
+
+# Equipo DOCTO-VITAL - PROYECTO: DOCTO-VITAL, Sistema de gestión médica con inteligencia artificial
+
+**Integrante 1 - Ángel Yael Domínguez Rodríguez**
+
+Responsabilidades dentro del equipo: Desarrollo del sistema, programación de los módulos médicos, conexión y administración de la base de datos e integración del asistente de inteligencia artificial.
+
+Herramientas, lenguajes de programación, módulos de los que se hará cargo: PHP, MySQL, HTML, CSS, JavaScript y Python. Desarrollo de expedientes clínicos, registro de pacientes, consultas médicas, historial clínico, seguimiento, estudios de laboratorio, medicamentos y asistente con Ollama.
+
+**Integrante 2 - Monserrat Ramos Ramírez**
+
+Responsabilidades dentro del equipo: Apoyo en el diseño de la interfaz, realización de pruebas del sistema, documentación y validación de funcionalidades.
+
+Herramientas, lenguajes de programación, módulos de los que se hará cargo: Apoyo en pruebas de los módulos, revisión de la interfaz, documentación y validación del funcionamiento general del sistema.
+
+## 1. Propuesta general
+
+DOCTO-VITAL es un sistema de gestión médica que busca resolver el problema de la organización y consulta de información clínica de los pacientes. En algunos entornos médicos, el registro de pacientes, consultas, estudios de laboratorio, medicamentos y seguimiento clínico puede encontrarse separado, lo que dificulta consultar la información de manera rápida y organizada.
+
+El proyecto integra estas funciones en una plataforma web para facilitar el trabajo del personal médico. También incorpora un asistente de inteligencia artificial que permite realizar consultas sobre la información registrada mediante instrucciones en lenguaje natural.
+
+**Usuarios finales:**
+
+- Personal médico: podrá registrar pacientes, consultar expedientes, administrar consultas, revisar estudios y dar seguimiento a los tratamientos.
+- Personal encargado de la gestión de información médica: podrá utilizar las herramientas del sistema para organizar y consultar los registros clínicos.
+
+**Proyectos similares y diferenciador:**
+
+Existen sistemas de expedientes médicos electrónicos y plataformas de seguimiento de pacientes con diabetes que permiten almacenar y consultar información clínica.
+
+DOCTO-VITAL busca diferenciarse al integrar en una misma plataforma la gestión de información médica, un asistente conversacional conectado con la base de datos y un modelo experimental de aprendizaje automático relacionado con la diabetes.
+
+El proyecto está desarrollado como una herramienta de apoyo para la organización y consulta de información. Sus resultados de inteligencia artificial no sustituyen la valoración ni el diagnóstico de un profesional de la salud.
+
+## 2. Arquitectura y herramientas
+
+**Tipos de inteligencia artificial:**
+
+Se utilizan dos enfoques:
+
+- LLM: un modelo de lenguaje local mediante Ollama para interpretar preguntas e instrucciones en lenguaje natural y apoyar la consulta de información del sistema.
+- Aprendizaje automático: un modelo experimental desarrollado en Python para analizar datos relacionados con la diabetes y generar resultados de clasificación.
+
+**Infraestructura:**
+
+Se utiliza un modelo local de Ollama, específicamente Llama 3.2, para evitar depender completamente de servicios externos de inteligencia artificial y permitir que el asistente funcione desde el equipo donde se encuentra instalado.
+
+El sistema web se ejecuta mediante XAMPP y se utiliza MySQL para almacenar la información.
+
+**Backend, frontend y base de datos:**
+
+- Backend: PHP, encargado de procesar las solicitudes, gestionar las operaciones del sistema y comunicarse con la base de datos.
+- Frontend: HTML, CSS y JavaScript para construir las interfaces de los módulos médicos.
+- Base de datos: MySQL, para almacenar usuarios, pacientes, consultas médicas, seguimiento clínico, estudios de laboratorio y medicamentos.
+- Inteligencia artificial: Ollama para el asistente conversacional y Python con un modelo de aprendizaje automático para el análisis experimental relacionado con la diabetes.
+
+Se eligieron estas herramientas porque permiten desarrollar una aplicación web local, integrar la gestión médica con la inteligencia artificial y utilizar tecnologías con las que el equipo trabaja en su entorno de desarrollo.
+
+**Parte más riesgosa técnicamente:**
+
+Una de las partes más riesgosas es conseguir que el asistente interprete correctamente las instrucciones del usuario y consulte o modifique la información correspondiente en MySQL sin realizar operaciones incorrectas.
+
+También representa un reto evaluar el funcionamiento del modelo experimental de diabetes y evitar que sus resultados sean interpretados como diagnósticos médicos.
+
+**Pruebas del sistema:**
+
+Se realizarán pruebas con información de ejemplo o datos ficticios, evitando utilizar información médica personal real. Se comprobará el registro, consulta, edición y seguimiento de pacientes, así como el funcionamiento del asistente y la comunicación con la base de datos.
+
+También se evaluará el modelo de aprendizaje automático mediante datos de prueba separados de los utilizados para entrenarlo.
+
+## 3. Alcance y entregables
+
+**Versión mínima viable (MVP):**
+
+La versión mínima deberá permitir iniciar sesión, registrar pacientes, consultar sus expedientes, registrar consultas médicas, almacenar estudios de laboratorio y administrar medicamentos.
+
+También deberá contar con un asistente de inteligencia artificial que permita realizar consultas sobre la información registrada y mostrar resultados experimentales del modelo relacionado con la diabetes.
+
+**Entregables finales:**
+
+- Código fuente del sistema.
+- Repositorio del proyecto en GitHub.
+- Base de datos y estructura necesaria para su instalación, sin información médica privada.
+- Documentación técnica e instrucciones de instalación.
+- Modelo experimental de aprendizaje automático.
+- Demostración del funcionamiento de los módulos y del asistente de inteligencia artificial.
+
+**Métricas mínimas:**
+
+- Comprobar que los módulos principales permitan registrar y consultar correctamente la información.
+- Verificar que el asistente responda correctamente a preguntas sobre registros de prueba.
+- Medir el porcentaje de solicitudes del asistente que se resuelven correctamente.
+- Evaluar el modelo de diabetes mediante métricas de clasificación, como exactitud, precisión, sensibilidad y matriz de confusión.
+- Realizar pruebas de funcionamiento con usuarios para identificar errores y dificultades de uso.
+
+**Funcionalidades adicionales:**
+
+- Mejorar la capacidad del asistente para interpretar instrucciones más complejas.
+- Incorporar reportes y gráficas del seguimiento clínico.
+- Ampliar las recomendaciones de seguimiento y organización de tratamientos.
+- Mejorar la velocidad de respuesta del asistente.
+- Incorporar nuevas herramientas de análisis de información médica.
+
+**Consideración importante:** DOCTO-VITAL es un prototipo de apoyo a la gestión médica y análisis experimental. No sustituye la atención profesional ni debe utilizarse como herramienta de diagnóstico autónomo.
