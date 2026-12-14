@@ -336,3 +336,142 @@ Probar funcionalidad: Probaremos en tres niveles: unitario (pruebas automatizada
 3.- Alcance y entregables Version minima viable (MVP): El MVP consiste en un rover funcional que se mueve de forma autónoma, enviando imágenes desde su cámara al servidor, recibiendo detecciones de objetos (al menos 2-3 clases: por ejemplo, "persona", "obstáculo" y "señal de alto"), y ejecutando maniobras básicas: detenerse ante un obstáculo y girar cuando detecta un objeto a un lado. No incluye aprendizaje incremental en esta fase. Entregables al final: Código fuente del backend (API + scripts de entrenamiento) en GitHub. Código del firmware del ESP32-S3-CAM. Documentación técnica (README + TRS). Video demostrativo del rover navegando de forma autónoma. Presentación con arquitectura y resultados El rover detecta correctamente al menos el 65% de los objetos en un circuito de prueba controlado. El tiempo de respuesta (captura → detección → comando a motores) es menor a 8 segundos. La API responde correctamente en el 80% de las solicitudes durante las pruebas
 
 Entregables opcionales (si sobra tiempo) Aprendizaje incremental funcional: poder añadir nuevas clases desde el cliente web y reentrenar el modelo. Cliente móvil (React Native) para monitorear el rover en tiempo real. Panel de visualización con las detecciones superpuestas en video. Integración de sensor ultrasónico para refuerzo de seguridad a corta distancia. Exportación de datasets para que otros equipos reutilicen los datos etiquetados.
+
+
+
+-------8. Equipo DOCTO-VITAL - PROYECTO: DOCTO-VITAL, SISTEMA DE GESTIÓN MÉDICA CON INTELIGENCIA ARTIFICIAL------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+**Integrante 1 - Ángel Yael Domínguez Rodríguez**
+
+Responsabilidades dentro del equipo: Desarrollo principal del sistema, conexión y administración de la base de datos, implementación de los módulos médicos e integración del asistente de inteligencia artificial.
+
+Herramientas, lenguajes de programación, módulos de los que se hará cargo: PHP, MySQL, HTML, CSS, JavaScript, Python y Ollama. Desarrollo de los módulos de registro de pacientes, expedientes clínicos, consultas médicas, historial de consultas, seguimiento clínico, estudios de laboratorio, medicamentos y asistente de IA.
+
+**Integrante 2 - Monserrat Ramos Ramírez**
+
+Responsabilidades dentro del equipo: Apoyo en el diseño de la interfaz, realización de pruebas del sistema, documentación y validación de las funcionalidades.
+
+Herramientas, lenguajes de programación, módulos de los que se hará cargo: HTML, CSS, JavaScript, Git y GitHub. Apoyo en la revisión de las interfaces, pruebas de los módulos, documentación y comprobación del funcionamiento general del sistema.
+
+## 1. Propuesta general
+
+Nuestro proyecto consiste en desarrollar un sistema de gestión médica que facilite el registro, consulta y seguimiento de la información clínica de los pacientes, incorporando herramientas de inteligencia artificial como apoyo para el personal médico.
+
+El problema que buscamos resolver es la dificultad de organizar y consultar la información de los pacientes cuando sus datos médicos, consultas, estudios de laboratorio y tratamientos se encuentran separados o requieren búsquedas manuales. Esto puede ocasionar pérdida de tiempo y complicar el seguimiento de la información clínica.
+
+DOCTO-VITAL busca centralizar estos datos en una plataforma donde el personal médico pueda registrar pacientes, consultar expedientes, revisar historiales médicos, administrar medicamentos y dar seguimiento a la información clínica.
+
+**Usuarios finales:**
+
+- Médicos y personal de salud: utilizarán el sistema para registrar pacientes, consultar expedientes, administrar información médica y dar seguimiento a los tratamientos.
+- Pacientes: serán las personas cuya información clínica se almacene y consulte dentro del sistema.
+
+**Proyectos parecidos:**
+
+Existen sistemas de expedientes clínicos electrónicos y plataformas de gestión hospitalaria que permiten almacenar información de pacientes, consultas y tratamientos. Algunos ejemplos son OpenEMR y otros sistemas de administración médica.
+
+Nuestro diferenciador es integrar en una misma plataforma la gestión de información clínica con un asistente de inteligencia artificial que permita consultar información mediante lenguaje natural. También incorpora un modelo experimental de aprendizaje automático para analizar datos relacionados con la diabetes.
+
+El proyecto busca ofrecer una alternativa de desarrollo académico que permita demostrar cómo pueden integrarse herramientas de inteligencia artificial en un sistema de gestión médica.
+
+## 2. Arquitectura y herramientas
+
+**Tipos de inteligencia artificial:**
+
+Utilizaremos dos enfoques de inteligencia artificial:
+
+- LLM: mediante Ollama y el modelo Llama 3.2, para implementar un asistente conversacional que ayude a consultar información de los pacientes y facilite el acceso a las diferentes funciones del sistema.
+- Aprendizaje automático: mediante un modelo de clasificación desarrollado en Python, utilizando datos relacionados con la diabetes para realizar predicciones experimentales.
+
+**Infraestructura:**
+
+Se utilizará un modelo de lenguaje local mediante Ollama, ejecutado en una computadora del equipo. Esta decisión permite realizar consultas sin depender completamente de una API de inteligencia artificial en línea y evita costos por cada solicitud.
+
+El sistema se ejecutará inicialmente en un entorno local mediante XAMPP, utilizando Apache y MySQL.
+
+**Backend:**
+
+Se utilizará PHP para procesar las solicitudes, administrar las sesiones, realizar operaciones con la base de datos y conectar los diferentes módulos del sistema.
+
+**Frontend:**
+
+Se utilizarán HTML, CSS y JavaScript para desarrollar las interfaces, formularios, tablas y elementos interactivos.
+
+**Base de datos:**
+
+Se utilizará MySQL para almacenar la información de los usuarios, pacientes, consultas médicas, estudios de laboratorio, seguimiento clínico y medicamentos.
+
+**Herramientas adicionales:**
+
+Se utilizará Python para el modelo experimental de clasificación de diabetes, Joblib para guardar el modelo entrenado y GitHub para almacenar y administrar el código fuente del proyecto.
+
+**Parte más riesgosa técnicamente:**
+
+La parte más riesgosa es lograr que el asistente de inteligencia artificial interprete correctamente las solicitudes del usuario y pueda consultar o modificar la información correspondiente en MySQL sin realizar operaciones incorrectas.
+
+También representa un reto garantizar la seguridad de los datos médicos, controlar los permisos de acceso y evitar que el modelo experimental genere resultados que puedan confundirse con diagnósticos médicos.
+
+**Pruebas del sistema:**
+
+Se realizarán pruebas utilizando información ficticia de pacientes para evitar exponer datos médicos reales.
+
+Se comprobará que los registros se guarden correctamente, que las consultas y los historiales puedan recuperarse, que los medicamentos y estudios se administren adecuadamente y que el asistente de IA interprete correctamente las solicitudes.
+
+También se realizarán pruebas del modelo de aprendizaje automático para evaluar sus resultados utilizando datos de prueba.
+
+## 3. Alcance y entregables
+
+**Versión mínima viable (MVP):**
+
+Si tuviéramos el tiempo justo, la versión mínima del proyecto debería permitir:
+
+- Iniciar sesión en el sistema.
+- Registrar nuevos pacientes.
+- Consultar y modificar expedientes clínicos.
+- Registrar consultas médicas.
+- Consultar el historial de consultas.
+- Registrar estudios de laboratorio y medicamentos.
+- Utilizar un asistente de IA para consultar información de los pacientes mediante su identificador.
+
+Como funcionalidad adicional de apoyo, se contempla el modelo experimental de aprendizaje automático para analizar información relacionada con la diabetes.
+
+**Entregables finales:**
+
+- Código fuente completo del proyecto.
+- Repositorio de GitHub.
+- Base de datos y documentación de su estructura.
+- Manual básico de instalación y configuración.
+- Documentación técnica de los módulos.
+- Modelo experimental de aprendizaje automático.
+- Demostración en vivo o video del funcionamiento del sistema.
+
+**Métricas mínimas:**
+
+- Comprobar que los registros de pacientes se guarden y consulten correctamente.
+- Verificar que los módulos principales funcionen sin errores.
+- Medir el porcentaje de solicitudes del asistente que se interpretan y ejecutan correctamente.
+- Comprobar que las consultas a la base de datos devuelvan la información correspondiente.
+- Realizar pruebas con entre 5 y 10 usuarios para evaluar la facilidad de uso.
+- Verificar que los usuarios no autorizados no puedan acceder a información médica.
+- Evaluar el desempeño del modelo experimental mediante métricas de clasificación.
+
+**Funcionalidades adicionales:**
+
+Si el tiempo lo permite, se contempla:
+
+- Mejorar las capacidades conversacionales del asistente.
+- Incorporar más funciones para consultar y administrar información médica.
+- Optimizar la velocidad de respuesta del modelo local.
+- Agregar gráficas para visualizar la evolución de los pacientes.
+- Mejorar los reportes de seguimiento clínico.
+- Implementar nuevas herramientas de análisis de información.
+
+## 4. Retroalimentación y consideraciones
+
+- Mantener la inteligencia artificial como una herramienta de apoyo y no como sustituto del personal médico.
+- Evitar que las predicciones experimentales se presenten como diagnósticos médicos.
+- Utilizar información ficticia durante las demostraciones y pruebas públicas.
+- Implementar controles de acceso para proteger la información de los pacientes.
+- Validar las solicitudes antes de permitir que el asistente realice modificaciones en la base de datos.
+- Realizar pruebas con entre 5 y 10 usuarios para evaluar el funcionamiento y la facilidad de uso.
+- Comprobar que el asistente pueda consultar correctamente expedientes, historiales, estudios y medicamentos mediante el identificador del paciente.
